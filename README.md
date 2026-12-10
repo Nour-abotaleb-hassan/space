@@ -1,17 +1,19 @@
-# space
+# Solar System Explorer
 
-A new Flutter project.
+A Flutter learning project for browsing the Sun and planets with image based planet views.
 
-## Getting Started
+## Included
 
-This project is a starting point for a Flutter application.
+- Splash, planet browsing, and planet detail screens.
+- Swipe and arrow navigation between the solar system objects.
+- Central color, text, and asset constants.
+- Reusable widgets for planet images, facts, navigation, and buttons.
+- Planet descriptions and measurements grouped in a typed data model.
 
-A few resources to get you started if this is your first Flutter project:
+## Run
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+Install Flutter, then run `flutter pub get` and `flutter run` from the project folder.
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+## Demo
+
+[Open the demo video](Space_Demo.mp4)

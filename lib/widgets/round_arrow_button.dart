@@ -6,10 +6,12 @@ class RoundArrowButton extends StatelessWidget {
   const RoundArrowButton({
     super.key,
     required this.icon,
+    required this.tooltip,
     required this.onPressed,
   });
 
   final IconData icon;
+  final String tooltip;
   final VoidCallback onPressed;
 
   @override
@@ -23,7 +25,10 @@ class RoundArrowButton extends StatelessWidget {
         child: SizedBox(
           width: 44,
           height: 44,
-          child: Icon(icon, color: AppColors.white, size: 22),
+          child: Tooltip(
+            message: tooltip,
+            child: Icon(icon, color: AppColors.white, size: 22),
+          ),
         ),
       ),
     );

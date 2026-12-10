@@ -5,7 +5,9 @@ import 'package:flutter/material.dart';
 import '../constants/app_colors.dart';
 import '../constants/app_text.dart';
 import '../data/planet_data.dart';
+import '../models/planet.dart';
 import '../widgets/planet_image.dart';
+import '../widgets/planet_page_indicator.dart';
 import '../widgets/round_arrow_button.dart';
 import '../widgets/space_button.dart';
 import 'planet_details_screen.dart';
@@ -20,6 +22,8 @@ class HomeScreen extends StatefulWidget {
 class _HomeScreenState extends State<HomeScreen> {
   late final PageController _pageController;
   int _currentIndex = 3;
+
+  Planet get _currentPlanet => PlanetData.items[_currentIndex];
 
   @override
   void initState() {
@@ -44,9 +48,17 @@ class _HomeScreenState extends State<HomeScreen> {
     );
   }
 
+  void _openDetails(Planet planet) {
+    Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (_) => PlanetDetailsScreen(planet: planet),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
-    final planet = PlanetData.items[_currentIndex];
+    final planet = _currentPlanet;
 
     return Scaffold(
       backgroundColor: AppColors.background,
@@ -96,9 +108,12 @@ class _HomeScreenState extends State<HomeScreen> {
               ),
               Expanded(
                 child: LayoutBuilder(
-                  builder: (context, size) {
+                  builder: (context, constraints) {
                     final imageSize = math
-                        .min(340.0, math.max(190.0, size.maxHeight * 0.78))
+                        .min(
+                          340.0,
+                          math.max(190.0, constraints.maxHeight * 0.78),
+                        )
                         .toDouble();
 
                     return Stack(
@@ -108,15 +123,14 @@ class _HomeScreenState extends State<HomeScreen> {
                           controller: _pageController,
                           itemCount: PlanetData.items.length,
                           onPageChanged: (index) {
-                            setState(() {
-                              _currentIndex = index;
-                            });
+                            setState(() => _currentIndex = index);
                           },
                           itemBuilder: (context, index) {
                             final item = PlanetData.items[index];
                             return Center(
                               child: PlanetImage(
-                                path: item['image']!,
+                                assetPath: item.imageAsset,
+                                semanticLabel: item.name,
                                 size: imageSize,
                               ),
                             );
@@ -125,6 +139,7 @@ class _HomeScreenState extends State<HomeScreen> {
                         Positioned(
                           left: 0,
                           child: RoundArrowButton(
+                            tooltip: AppText.previousPlanet,
                             icon: Icons.arrow_back_rounded,
                             onPressed: () => _movePage(-1),
                           ),
@@ -132,6 +147,7 @@ class _HomeScreenState extends State<HomeScreen> {
                         Positioned(
                           right: 0,
                           child: RoundArrowButton(
+                            tooltip: AppText.nextPlanet,
                             icon: Icons.arrow_forward_rounded,
                             onPressed: () => _movePage(1),
                           ),
@@ -145,7 +161,7 @@ class _HomeScreenState extends State<HomeScreen> {
                 child: Column(
                   children: [
                     Text(
-                      planet['name']!,
+                      planet.name,
                       style: const TextStyle(
                         color: AppColors.white,
                         fontSize: 26,
@@ -154,7 +170,7 @@ class _HomeScreenState extends State<HomeScreen> {
                     ),
                     const SizedBox(height: 5),
                     Text(
-                      planet['title']!,
+                      planet.title,
                       textAlign: TextAlign.center,
                       style: const TextStyle(
                         color: AppColors.gray,
@@ -162,37 +178,17 @@ class _HomeScreenState extends State<HomeScreen> {
                       ),
                     ),
                     const SizedBox(height: 14),
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: List.generate(
-                        PlanetData.items.length,
-                        (index) => AnimatedContainer(
-                          duration: const Duration(milliseconds: 220),
-                          width: _currentIndex == index ? 18 : 6,
-                          height: 6,
-                          margin: const EdgeInsets.symmetric(horizontal: 3),
-                          decoration: BoxDecoration(
-                            color: _currentIndex == index
-                                ? AppColors.red
-                                : AppColors.line,
-                            borderRadius: BorderRadius.circular(8),
-                          ),
-                        ),
-                      ),
+                    PlanetPageIndicator(
+                      count: PlanetData.items.length,
+                      selectedIndex: _currentIndex,
                     ),
                   ],
                 ),
               ),
               const SizedBox(height: 20),
               SpaceButton(
-                label: '${AppText.explore} ${planet['name']!}',
-                onPressed: () {
-                  Navigator.of(context).push(
-                    MaterialPageRoute(
-                      builder: (context) => PlanetDetailsScreen(planet: planet),
-                    ),
-                  );
-                },
+                label: AppText.explore + ' ' + planet.name,
+                onPressed: () => _openDetails(planet),
               ),
             ],
           ),

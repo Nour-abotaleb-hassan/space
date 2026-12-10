@@ -8,4 +8,7 @@ class AppAssets {
   static const saturn = 'assets/images/planets/saturn.webp';
   static const uranus = 'assets/images/planets/uranus.webp';
   static const neptune = 'assets/images/planets/neptune.webp';
+
+  // The splash illustration in the supplied design is the red planet.
+  static const splashPlanet = mars;
 }

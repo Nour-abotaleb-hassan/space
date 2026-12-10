@@ -21,10 +21,11 @@ class SplashScreen extends StatelessWidget {
                 top: size.maxHeight * 0.12,
                 right: -size.maxWidth * 0.38,
                 child: Image.asset(
-                  AppAssets.sun,
+                  AppAssets.splashPlanet,
                   width: size.maxWidth * 1.18,
                   height: size.maxWidth * 1.18,
                   fit: BoxFit.contain,
+                  semanticLabel: AppText.marsLabel,
                 ),
               ),
               Positioned.fill(
@@ -88,9 +89,9 @@ class SplashScreen extends StatelessWidget {
                         ),
                       ),
                       const SizedBox(height: 12),
-                      Text(
+                      const Text(
                         AppText.splashDescription,
-                        style: const TextStyle(
+                        style: TextStyle(
                           color: AppColors.gray,
                           fontSize: 15,
                         ),
@@ -100,8 +101,8 @@ class SplashScreen extends StatelessWidget {
                         label: AppText.explore,
                         onPressed: () {
                           Navigator.of(context).pushReplacement(
-                            MaterialPageRoute(
-                              builder: (context) => const HomeScreen(),
+                            MaterialPageRoute<void>(
+                              builder: (_) => const HomeScreen(),
                             ),
                           );
                         },
