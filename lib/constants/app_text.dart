@@ -24,4 +24,11 @@ class AppText {
   static const sunProfile = 'STAR PROFILE';
   static const notAvailable = '—';
   static const imageUnavailable = 'Planet image is unavailable';
+  static const imageView = 'Image';
+  static const threeDView = '3D model';
+  static const solarSystem3d = 'Solar system in 3D';
+  static const modelInteractionHint = 'Drag to rotate · Pinch to zoom';
+  static const solarSystemModelTitle = 'The Solar System';
+  static const solarSystemModelHint =
+      'Drag to explore the model. Pinch or scroll to zoom in.';
 }

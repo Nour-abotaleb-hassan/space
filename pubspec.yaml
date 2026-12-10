@@ -10,6 +10,7 @@ dependencies:
   flutter:
     sdk: flutter
   cupertino_icons: ^1.0.8
+  model_viewer_plus: ^1.10.0
 
 dev_dependencies:
   flutter_test:
@@ -20,3 +21,5 @@ flutter:
   uses-material-design: true
   assets:
     - assets/images/planets/
+    - assets/models/planets/
+    - assets/models/solar_system.glb

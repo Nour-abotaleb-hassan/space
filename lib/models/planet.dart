@@ -2,6 +2,7 @@ class Planet {
   const Planet({
     required this.name,
     required this.imageAsset,
+    required this.modelAsset,
     required this.title,
     required this.about,
     required this.distanceFromSun,
@@ -16,6 +17,7 @@ class Planet {
 
   final String name;
   final String imageAsset;
+  final String modelAsset;
   final String title;
   final String about;
   final String distanceFromSun;

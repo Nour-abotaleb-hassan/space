@@ -6,9 +6,10 @@ class PlanetContent {
   static const sun = Planet(
     name: AppText.sun,
     imageAsset: AppAssets.sun,
+    modelAsset: AppAssets.sunModel,
     title: "The Sun: Our Solar System's Star",
     about:
-        'The Sun is the heart of our solar system, a massive ball of plasma that provides heat, light, and energy to everything within its gravitational pull. Its immense size and temperature are fueled by nuclear fusion, a process that combines hydrogen atoms into helium, releasing vast amounts of energy. The Sun’s magnetic field is constantly changing and can cause sunspots and solar flares.',
+        "The Sun is the heart of our solar system, a massive ball of plasma that provides heat, light, and energy to everything within its gravitational pull. Its immense size and temperature are fueled by nuclear fusion, a process that combines hydrogen atoms into helium, releasing vast amounts of energy. The Sun's magnetic field, which is constantly changing, influences solar activity like sunspots and solar flares, affecting space weather and potentially disrupting Earth-based technologies.",
     distanceFromSun: '0 km',
     lengthOfDay: AppText.notAvailable,
     orbitalPeriod: AppText.notAvailable,
@@ -22,6 +23,7 @@ class PlanetContent {
   static const mercury = Planet(
     name: 'Mercury',
     imageAsset: AppAssets.mercury,
+    modelAsset: AppAssets.mercuryModel,
     title: 'Mercury: The Closest Planet',
     about:
         'Mercury is the smallest planet and the closest one to the Sun. Its rocky surface is covered with craters, and temperatures change a lot between day and night.',
@@ -37,9 +39,10 @@ class PlanetContent {
   static const venus = Planet(
     name: 'Venus',
     imageAsset: AppAssets.venus,
+    modelAsset: AppAssets.venusModel,
     title: "Venus: Earth's Toxic Twin",
     about:
-        'Venus is often called Earth’s twin because it is similar in size and composition. Its thick atmosphere traps heat, making it the hottest planet in our solar system. It is also covered by clouds of sulfuric acid.',
+        "Venus is often referred to as Earth's twin due to its similar size and composition. However, its thick atmosphere, composed primarily of carbon dioxide, traps heat, making it the hottest planet in our solar system. This greenhouse effect has created a hostile environment with temperatures hot enough to melt lead. Venus is also shrouded in a thick layer of sulfuric acid clouds, which reflect sunlight and give it a yellowish appearance.",
     distanceFromSun: '108,209,072 km',
     lengthOfDay: '5,832.2 hours',
     orbitalPeriod: '0.62 Earth years',
@@ -52,9 +55,10 @@ class PlanetContent {
   static const earth = Planet(
     name: 'Earth',
     imageAsset: AppAssets.earth,
+    modelAsset: AppAssets.earthModel,
     title: 'Earth: Our Blue Marble',
     about:
-        'Earth is the only known planet that supports life. Liquid water, a breathable atmosphere, and the right distance from the Sun make it a home for many forms of life. Its magnetic field helps protect it from solar radiation.',
+        "Earth is the only known planet in the universe that supports life. Its unique combination of factors, including liquid water, a breathable atmosphere, and a suitable distance from the Sun, has created the ideal conditions for the development of complex organisms. Earth's magnetic field protects it from harmful solar radiation, and its atmosphere helps to regulate temperature and weather patterns.",
     distanceFromSun: '149,598,026 km',
     lengthOfDay: '23.93 hours',
     orbitalPeriod: '1 Earth year',
@@ -67,9 +71,10 @@ class PlanetContent {
   static const mars = Planet(
     name: 'Mars',
     imageAsset: AppAssets.mars,
+    modelAsset: AppAssets.marsModel,
     title: 'Mars: The Red Planet',
     about:
-        'Mars is a cold, rocky world with a thin atmosphere. Iron oxide gives it its red color. It has polar ice caps, ancient riverbeds, and large volcanoes, so it is one of the main places scientists explore for signs of past life.',
+        "Mars, often called the Red Planet due to its reddish hue caused by iron oxide, is a cold, rocky world with a thin atmosphere. It has polar ice caps, ancient riverbeds, and evidence of past volcanic activity, suggesting that it once had a warmer, wetter climate. Mars is a prime target for exploration due to its potential for past or present life, and NASA's Perseverance rover is currently searching for signs of ancient microbial life on the planet's surface.",
     distanceFromSun: '227,943,824 km',
     lengthOfDay: '24.62 hours',
     orbitalPeriod: '1.88 Earth years',
@@ -82,9 +87,10 @@ class PlanetContent {
   static const jupiter = Planet(
     name: 'Jupiter',
     imageAsset: AppAssets.jupiter,
+    modelAsset: AppAssets.jupiterModel,
     title: 'Jupiter: The Gas Giant',
     about:
-        'Jupiter is the largest planet in our solar system. It is a gas giant made mostly of hydrogen and helium. Its Great Red Spot is a huge storm, and the planet has many moons, including Europa.',
+        "Jupiter is the largest planet in our solar system, a gas giant composed primarily of hydrogen and helium. Its Great Red Spot, a massive storm that has been raging for centuries, is a testament to its turbulent atmosphere. Jupiter has a strong magnetic field and numerous moons, including Europa, which is believed to have a subsurface ocean that could potentially harbor life.",
     distanceFromSun: '778,547,669 km',
     lengthOfDay: '9.92 hours',
     orbitalPeriod: '11.86 Earth years',
@@ -97,9 +103,10 @@ class PlanetContent {
   static const saturn = Planet(
     name: 'Saturn',
     imageAsset: AppAssets.saturn,
+    modelAsset: AppAssets.saturnModel,
     title: 'Saturn: The Ringed Planet',
     about:
-        'Saturn is famous for its bright rings, made from countless pieces of ice and rock. It is a gas giant, and its largest moon, Titan, has a thick atmosphere and lakes of liquid on its surface.',
+        "Saturn is best known for its spectacular rings, which are composed of countless ice particles and rocks. It is a gas giant with a composition similar to Jupiter, but its rings and moons give it a distinct appearance. Saturn's largest moon, Titan, has a thick atmosphere and is the only known celestial body outside of Earth with liquid lakes and rivers.",
     distanceFromSun: '1,426,666,422 km',
     lengthOfDay: '10.66 hours',
     orbitalPeriod: '29.46 Earth years',
@@ -112,9 +119,10 @@ class PlanetContent {
   static const uranus = Planet(
     name: 'Uranus',
     imageAsset: AppAssets.uranus,
+    modelAsset: AppAssets.uranusModel,
     title: 'Uranus: The Tilted Planet',
     about:
-        'Uranus is an ice giant with a very unusual tilt, which gives it extreme seasons. It has faint rings and a pale blue color caused by methane in its atmosphere.',
+        "Uranus is an ice giant with a unique axial tilt, causing its seasons to be extreme. It is surrounded by faint rings and has numerous moons, including Miranda, known for its chaotic terrain. Uranus's atmosphere is composed primarily of hydrogen, helium, and methane, giving it a pale blue color.",
     distanceFromSun: '2,870,990,000 km',
     lengthOfDay: '17.24 hours',
     orbitalPeriod: '84.01 Earth years',
@@ -127,9 +135,10 @@ class PlanetContent {
   static const neptune = Planet(
     name: 'Neptune',
     imageAsset: AppAssets.neptune,
+    modelAsset: AppAssets.neptuneModel,
     title: 'Neptune: The Distant World',
     about:
-        'Neptune is the farthest planet from the Sun and another ice giant. It has a deep blue color and strong winds. Its moon Triton travels around the planet in the opposite direction from most large moons.',
+        'Neptune is the farthest planet from the Sun and is another ice giant. Its atmosphere is similar to Uranus, but it is a deeper blue color due to the presence of methane. Neptune has several moons, including Triton, which orbits in a retrograde direction and is believed to be a captured Kuiper Belt object.',
     distanceFromSun: '4,498,252,900 km',
     lengthOfDay: '16.11 hours',
     orbitalPeriod: '164.8 Earth years',

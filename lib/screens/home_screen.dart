@@ -11,6 +11,7 @@ import '../widgets/planet_page_indicator.dart';
 import '../widgets/round_arrow_button.dart';
 import '../widgets/space_button.dart';
 import 'planet_details_screen.dart';
+import 'solar_system_model_screen.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -56,6 +57,14 @@ class _HomeScreenState extends State<HomeScreen> {
     );
   }
 
+  void _openSolarSystem() {
+    Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (_) => const SolarSystemModelScreen(),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final planet = _currentPlanet;
@@ -89,6 +98,14 @@ class _HomeScreenState extends State<HomeScreen> {
                   Text(
                     AppText.swipeHint,
                     style: const TextStyle(color: AppColors.gray, fontSize: 12),
+                  ),
+                  IconButton(
+                    tooltip: AppText.solarSystem3d,
+                    onPressed: _openSolarSystem,
+                    icon: const Icon(
+                      Icons.public_rounded,
+                      color: AppColors.white,
+                    ),
                   ),
                 ],
               ),
@@ -187,7 +204,7 @@ class _HomeScreenState extends State<HomeScreen> {
               ),
               const SizedBox(height: 20),
               SpaceButton(
-                label: AppText.explore + ' ' + planet.name,
+                label: '${AppText.explore} ${planet.name}',
                 onPressed: () => _openDetails(planet),
               ),
             ],
